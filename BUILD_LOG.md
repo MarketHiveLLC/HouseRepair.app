@@ -1,0 +1,82 @@
+# BUILD_LOG.md — The House Repair App
+
+Living tracker for the build. The spec is [`BUILD_SPEC.md`](BUILD_SPEC.md); owner decisions that change the spec go in [`CHANGELOG.md`](CHANGELOG.md).
+
+**Rule:** build phase by phase. No phase starts until the owner gives explicit approval.
+
+_Last updated: 2026-11-29_
+
+---
+
+## 1. Phase status
+
+| Phase | Scope (see BUILD_SPEC §18) | Status | Preview | Live (houserepair.abacusai.app) | Owner approval |
+|---|---|---|---|---|---|
+| 0 — Foundation | Auth, brand config, Website settings, email, storage, audit log, SA shell | ✅ Done | ✅ | ✅ Deployed | ✅ Approved |
+| 1 — Core quoting | Services, request/quote forms, invites, contractor page, AI simplifier, scheduling, comparison, PDFs, Go Ad Free + Stripe, reminders, ads, SA stats + GA | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ⏳ Awaiting review |
+| 2 — Contracts | Contract module, clause packs, change requests, SignNow, materials, cancel/delete | ⬜ Not started | — | — | — |
+| 3 — SA communications | Inbox, tags, AI auto-tagging, campaigns, segments, infocards | ⬜ Not started | — | — | — |
+| 4 — CMS and templates | Full CMS, Theme Editor, email template editor, Template AI agent, 50 clause packs | ⬜ Not started | — | — | — |
+| 5 — Knowledge | Knowledge Base and Library | ⬜ Not started | — | — | — |
+| 6 — Growth (later) | Contractor Pro, license verification, business version | ⬜ Later | — | — | — |
+
+Legend: ✅ done · 🟡 in progress / in review · ⏳ waiting · ⛔ blocked / not yet · ⬜ not started
+
+---
+
+## 2. Phase 1 — Core quoting (current)
+
+### Delivered in preview
+- Home page "What needs fixing?" service grid (26 service tiles); tiles open `/start` with the service preselected.
+- Start project with email, state-specific request form, share with contractors (5 free / 10 subscriber, limit shown up front).
+- Contractor magic-link page `/c/[token]` (no account): quote form, upload own quote, AI simplifier (contractor approves before homeowner sees it), one-tap decline, license fields.
+- Scheduling (3 slots, contractor picks or proposes) with `.ics` files.
+- Deterministic side-by-side quote comparison (no AI verdicts).
+- Go Ad Free pop-up on the 6th shared project; Stripe Checkout with Stripe Tax; renewal reminders 30/7/1/0 days, 14-day grace, refunds.
+- Ads (labeled "Advertisements") only on home, `/start`, `/pricing` and the free-plan dashboard; GA4 only on public marketing pages.
+- Basic SA stats.
+
+### Owner inputs still needed before Phase 1 goes live
+| Item | Where it goes | Status |
+|---|---|---|
+| Stripe secret + publishable keys | Platform secret store | ⏳ |
+| Stripe webhook → `/api/webhooks/stripe`, event `checkout.session.completed` (signing secret) | Stripe dashboard + secret store | ⏳ |
+| GA4 Measurement ID | Secret store | ⏳ |
+| AdSense client ID | Secret store | ⏳ |
+| `CRON_SECRET` + daily scheduled job calling `/api/cron/daily` | Secret store + scheduler | ⏳ |
+| Owner review and approval of Phase 1 | — | ⏳ |
+| Deploy Phase 1 to live | On owner request | ⏳ |
+
+### Acceptance criteria (BUILD_SPEC §19) — owner sign-off
+- [ ] Project starts with only an email; state form; share with 5 (blocked at 6 free, 10 subscriber)
+- [ ] Contractor quotes with no account or declines in one tap; homeowner notified
+- [ ] AI simplifier output hidden until contractor approves
+- [ ] 6th shared project triggers Go Ad Free; existing projects stay viewable
+- [ ] Stripe payment sets 1-year subscription with tax; no auto-renew; reminders 30/7/1/0; 14-day grace then free
+- [ ] No ads on contractor, contract, private, email-linked pages, pop-ups or subscriber views
+
+---
+
+## 3. Phase 0 — Foundation (done)
+- Brand config in one DB source (SiteSettings / WebsiteSettings); no hardcoded brand strings.
+- SA right sidebar → **Website**: front logo + slogan, backend logo + slogan, favicon (each slogan only under its own logo).
+- Draft → Preview → Publish with version history and audit log.
+- Magic-link auth, password fallback, SA email-code 2FA.
+- Roles: HOMEOWNER (default), CONTRACTOR, SUBSCRIBER, SA.
+- Uploads to private cloud storage.
+
+---
+
+## 4. Repository workflow
+- `main` holds approved work only. Nothing is merged without the owner's review.
+- One branch + pull request per phase (e.g. `phase-1-core-quoting`), plus `docs/*` branches for documentation.
+- Update this log in the same PR as each phase.
+- Never commit secrets. `.env` stays out of the repo; `.env.example` lists names only.
+
+---
+
+## 5. Decisions log
+| Date | Decision | Source |
+|---|---|---|
+| 2026-11-29 | Name, domain, slogan, colors, logo (Concept 4), address and pricing finalized (spec v1.1) | Owner |
+| 2026-11-29 | Build tracked in GitHub repo MarketHiveLLC/HouseRepair.app with BUILD_SPEC, BUILD_LOG and CHANGELOG | Owner |
