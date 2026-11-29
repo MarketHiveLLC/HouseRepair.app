@@ -14,7 +14,8 @@ _Last updated: 2026-11-29_
 |---|---|---|---|---|---|
 | 0 — Foundation | Auth, brand config, Website settings, email, storage, audit log, SA shell | ✅ Done | ✅ | ✅ Deployed | ✅ Approved |
 | 1 — Core quoting | Services, request/quote forms, invites, contractor page, AI simplifier, scheduling, comparison, PDFs, Go Ad Free + Stripe, reminders, ads, SA stats + GA | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ⏳ Awaiting review |
-| 2 — Contracts | Contract module, clause packs, change requests, SignNow, materials, cancel/delete | ⬜ Not started | — | — | — |
+| 2 — Contracts | Contract module, clause packs, change requests, SignNow, materials, cancel/delete | 🟡 Built and tested in preview (see `docs/PHASE_2_CONTRACTS.md`) | ✅ | ⛔ Not deployed yet | ⏳ Awaiting review |
+| SA Integrations & Keys | SA-editable Stripe, SignNow, AdSense, GA4 and daily-job keys (see `docs/SA_INTEGRATIONS.md`) | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ✅ Requested by owner |
 | 3 — SA communications | Inbox, tags, AI auto-tagging, campaigns, segments, infocards | ⬜ Not started | — | — | — |
 | 4 — CMS and templates | Full CMS, Theme Editor, email template editor, Template AI agent, 50 clause packs | ⬜ Not started | — | — | — |
 | 5 — Knowledge | Knowledge Base and Library | ⬜ Not started | — | — | — |
@@ -37,13 +38,16 @@ Legend: ✅ done · 🟡 in progress / in review · ⏳ waiting · ⛔ blocked /
 - Basic SA stats.
 
 ### Owner inputs still needed before Phase 1 goes live
+All keys are now entered by the SA in **SA Dashboard → Settings → Integrations & Keys** (no code or server changes needed).
+
 | Item | Where it goes | Status |
 |---|---|---|
-| Stripe secret + publishable keys | Platform secret store | ⏳ |
-| Stripe webhook → `/api/webhooks/stripe`, event `checkout.session.completed` (signing secret) | Stripe dashboard + secret store | ⏳ |
-| GA4 Measurement ID | Secret store | ⏳ |
-| AdSense client ID | Secret store | ⏳ |
-| `CRON_SECRET` + daily scheduled job calling `/api/cron/daily` | Secret store + scheduler | ⏳ |
+| Stripe secret key | SA Settings → Integrations & Keys → Stripe | ⏳ |
+| Stripe webhook → `/api/webhooks/stripe`, event `checkout.session.completed` (signing secret) | Stripe dashboard + SA Settings → Stripe | ⏳ |
+| SignNow client ID / secret / username / password (Phase 2 e-sign) | SA Settings → SignNow | ⏳ |
+| GA4 Measurement ID | SA Settings → Google Analytics | ⏳ |
+| AdSense Publisher ID + ad unit slot ID (`/ads.txt` is generated automatically) | SA Settings → Google AdSense | ⏳ |
+| Daily job secret + daily scheduled job calling `/api/cron/daily` | SA Settings → Scheduled jobs + scheduler | ⏳ |
 | Owner review and approval of Phase 1 | — | ⏳ |
 | Deploy Phase 1 to live | On owner request | ⏳ |
 
@@ -80,3 +84,4 @@ Legend: ✅ done · 🟡 in progress / in review · ⏳ waiting · ⛔ blocked /
 |---|---|---|
 | 2026-11-29 | Name, domain, slogan, colors, logo (Concept 4), address and pricing finalized (spec v1.1) | Owner |
 | 2026-11-29 | Build tracked in GitHub repo MarketHiveLLC/HouseRepair.app with BUILD_SPEC, BUILD_LOG and CHANGELOG | Owner |
+| 2026-11-29 | SA must control all details: every owner-supplied key/code (Stripe, SignNow, AdSense, GA4, daily job secret) is entered in SA Settings, stored encrypted, masked on display, audit-logged | Owner |
