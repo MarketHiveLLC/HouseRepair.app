@@ -1,6 +1,6 @@
 # Phase 3 — SA Communications
 
-Status: built and tested in preview; **not deployed** to houserepair.abacusai.app. Awaiting owner review.
+Status: built, approved and **live** on houserepair.abacusai.app (deployed 2026-11-29).
 
 ## What was built (SA Dashboard sidebar)
 | Tab | Contents |
@@ -28,12 +28,11 @@ Status: built and tested in preview; **not deployed** to houserepair.abacusai.ap
 - [x] Known sender auto-tagged from their record; unknown sender tagged from content; both marked auto
 - [x] Marketing excludes non-opted-in and suppressed contacts and includes the CAN-SPAM footer
 - [x] Infocards dragged into a group; the group used as a segment resolves the same audience
-- [ ] Owner click-through review in preview
+- [ ] Owner click-through review on the live site
 
-## Owner setup still needed before go-live
+## Owner setup still needed (email sending/inbound run once these are set)
 | Item | Where |
 |---|---|
 | SPF, DKIM, DMARC DNS records for houserepair.app | Domain DNS (GoDaddy) |
-| Inbound email routing → `/api/email/inbound`; bounce/complaint webhooks → `/api/email/events` (header `Authorization: Bearer <inbound/events webhook secret>`) | Email provider + SA Settings → Integrations & Keys |
+| Inbound email routing → `/api/email/inbound` with the inbound secret | Email provider + SA Settings → Integrations & Keys |
 | Hourly scheduled job → `/api/cron/sends` with `Authorization: Bearer <daily job secret>` | Scheduler |
-| Owner review and approval of Phase 3 | — |
