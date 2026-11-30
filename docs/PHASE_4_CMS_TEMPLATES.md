@@ -1,6 +1,6 @@
 # Phase 4 — CMS and templates
 
-Status: built and tested in preview; **not deployed** to live. Approved by owner ("proceed").
+Status: built, approved and **live** on houserepair.abacusai.app (deployed 2026-11-29).
 
 ## What was built
 - **Full CMS** for public pages, site-wide text (nav, footer), legal pages, pop-ups, the email layout and email templates T1–T25. Every entry has Draft → Preview → Publish, version history and one-click rollback; all changes are audit-logged.
