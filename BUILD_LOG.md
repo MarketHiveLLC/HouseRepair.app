@@ -13,19 +13,21 @@ _Last updated: 2026-11-29_
 | Phase | Scope (see BUILD_SPEC §18) | Status | Preview | Live (houserepair.abacusai.app) | Owner approval |
 |---|---|---|---|---|---|
 | 0 — Foundation | Auth, brand config, Website settings, email, storage, audit log, SA shell | ✅ Done | ✅ | ✅ Deployed | ✅ Approved |
-| 1 — Core quoting | Services, request/quote forms, invites, contractor page, AI simplifier, scheduling, comparison, PDFs, Go Ad Free + Stripe, reminders, ads, SA stats + GA | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ⏳ Awaiting review |
-| 2 — Contracts | Contract module, clause packs, change requests, SignNow, materials, cancel/delete | 🟡 Built and tested in preview (see `docs/PHASE_2_CONTRACTS.md`) | ✅ | ⛔ Not deployed yet | ⏳ Awaiting review |
+| 1 — Core quoting | Services, request/quote forms, invites, contractor page, AI simplifier, scheduling, comparison, PDFs, Go Ad Free + Stripe, reminders, ads, SA stats + GA | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ✅ Approved |
+| 2 — Contracts | Contract module, clause packs, change requests, SignNow, materials, cancel/delete | 🟡 Built and tested in preview (see `docs/PHASE_2_CONTRACTS.md`) | ✅ | ⛔ Not deployed yet | ✅ Approved |
 | SA Integrations & Keys | SA-editable Stripe, SignNow, AdSense, GA4 and daily-job keys (see `docs/SA_INTEGRATIONS.md`) | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ✅ Requested by owner |
-| 3 — SA communications | Inbox, tags, AI auto-tagging, campaigns, segments, infocards (see `docs/PHASE_3_COMMUNICATIONS.md`) | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ⏳ Awaiting review |
-| 4 — CMS and templates | Full CMS, Theme Editor, email template editor, Template AI agent, 50 clause packs | ⬜ Not started | — | — | — |
-| 5 — Knowledge | Knowledge Base and Library | ⬜ Not started | — | — | — |
-| 6 — Growth (later) | Contractor Pro, license verification, business version | ⬜ Later | — | — | — |
+| 3 — SA communications | Inbox, tags, AI auto-tagging, campaigns, segments, infocards (see `docs/PHASE_3_COMMUNICATIONS.md`) | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ✅ Approved |
+| 4 — CMS and templates | Full CMS, Theme Editor, email template editor, Template AI agent, 50 clause packs, ad spots (see `docs/PHASE_4_CMS_TEMPLATES.md`) | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ✅ Approved |
+| 5 — Knowledge | Knowledge Base and Library (see `docs/PHASE_5_KNOWLEDGE.md`) | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ✅ Approved |
+| 6 — Growth | Contractor Pro, license verification, branded version, business version, lifetime option (see `docs/PHASE_6_GROWTH.md`) | 🟡 Built and tested in preview | ✅ | ⛔ Not deployed yet | ✅ Approved |
 
 Legend: ✅ done · 🟡 in progress / in review · ⏳ waiting · ⛔ blocked / not yet · ⬜ not started
 
 ---
 
-## 2. Phase 1 — Core quoting (current)
+**All phases (0–6) are built.** Next step: owner decides when to deploy Phases 1–6 to live, then attaches houserepair.app and enters the keys in SA Settings → Integrations & Keys (Stripe, SignNow, AdSense, GA4, daily job secret, optional license-verification vendor).
+
+## 2. Phase 1 — Core quoting
 
 ### Delivered in preview
 - Home page "What needs fixing?" service grid (26 service tiles); tiles open `/start` with the service preselected.
@@ -37,7 +39,7 @@ Legend: ✅ done · 🟡 in progress / in review · ⏳ waiting · ⛔ blocked /
 - Ads (labeled "Advertisements") only on home, `/start`, `/pricing` and the free-plan dashboard; GA4 only on public marketing pages.
 - Basic SA stats.
 
-### Owner inputs still needed before Phase 1 goes live
+### Owner inputs still needed before going live
 All keys are now entered by the SA in **SA Dashboard → Settings → Integrations & Keys** (no code or server changes needed).
 
 | Item | Where it goes | Status |
@@ -48,8 +50,11 @@ All keys are now entered by the SA in **SA Dashboard → Settings → Integratio
 | GA4 Measurement ID | SA Settings → Google Analytics | ⏳ |
 | AdSense Publisher ID + ad unit slot ID (`/ads.txt` is generated automatically) | SA Settings → Google AdSense | ⏳ |
 | Daily job secret + daily scheduled job calling `/api/cron/daily` | SA Settings → Scheduled jobs + scheduler | ⏳ |
-| Owner review and approval of Phase 1 | — | ⏳ |
-| Deploy Phase 1 to live | On owner request | ⏳ |
+| Hourly job calling `/api/cron/sends` (scheduled emails, Phase 3) | Scheduler | ⏳ |
+| Inbound email secret (Phase 3) | SA Settings → Integrations & Keys | ⏳ |
+| License-verification vendor URL + key (optional, Phase 6) | SA Settings → Integrations & Keys | ⏳ |
+| Owner review and approval of Phases 1–6 | — | ✅ |
+| Deploy Phases 1–6 to live | On owner request | ⏳ |
 
 ### Acceptance criteria (BUILD_SPEC §19) — owner sign-off
 - [ ] Project starts with only an email; state form; share with 5 (blocked at 6 free, 10 subscriber)
@@ -85,4 +90,6 @@ All keys are now entered by the SA in **SA Dashboard → Settings → Integratio
 | 2026-11-29 | Name, domain, slogan, colors, logo (Concept 4), address and pricing finalized (spec v1.1) | Owner |
 | 2026-11-29 | Build tracked in GitHub repo MarketHiveLLC/HouseRepair.app with BUILD_SPEC, BUILD_LOG and CHANGELOG | Owner |
 | 2026-11-29 | Phase 3 (SA communications) approved to build ("begin") | Owner |
+| 2026-11-29 | Phases 4, 5 and 6 approved to build ("proceed"); Phase 6 approved after review | Owner |
+| 2026-11-29 | Pro defaults: "The House Repair App Pro", $99/year; lifetime option built but off by default ($79) — all SA-editable | Agent default, owner may change |
 | 2026-11-29 | SA must control all details: every owner-supplied key/code (Stripe, SignNow, AdSense, GA4, daily job secret) is entered in SA Settings, stored encrypted, masked on display, audit-logged | Owner |
